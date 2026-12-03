@@ -9,6 +9,19 @@
       "name": "md-tables",
       "source": "./plugins/md-tables",
       "description": "Align Markdown tables after every edit, so they read in the source as they do rendered."
+    },
+    {
+      "name": "my-skills",
+      "source": "./plugins/my-skills",
+      "description": "Personal skills: backlog keeping, expert panels, remediation plans, project inception and codebase audits."
+    },
+    {
+      "name": "superpowers",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/obra/superpowers.git"
+      },
+      "description": "Jesse Vincent's Superpowers skills, from its own repository (listed here so one marketplace installs everything)."
     }
   ]
 }
