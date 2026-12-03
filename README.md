@@ -2,11 +2,11 @@
 
 A small marketplace of Claude Code plugins.
 
-| Plugin        | What it does                                                                                            |
-| ------------- | ------------------------------------------------------------------------------------------------------- |
-| `md-tables`   | After every Edit or Write of a `.md` file, aligns its Markdown tables so the source reads well.         |
-| `my-skills`   | Personal skills: backlog keeping, expert panels, remediation plans, project inception, codebase audits. |
-| `superpowers` | [obra/superpowers](https://github.com/obra/superpowers), listed here so one marketplace installs all.   |
+| Plugin        | What it does                                                                                              |
+| ------------- | --------------------------------------------------------------------------------------------------------- |
+| `md-tables`   | After every Edit or Write of a `.md` file, aligns its Markdown tables so the source reads well.           |
+| `my-skills`   | Personal skills: backlog keeping, remediation plans, project inception, codebase audits, plugin releases. |
+| `superpowers` | [obra/superpowers](https://github.com/obra/superpowers), listed here so one marketplace installs all.     |
 
 ## Install
 
@@ -53,8 +53,25 @@ Plugin skills are named with the plugin's prefix (`my-skills:backlog-keeper`, `s
 
 ## my-skills
 
-One folder per skill under `plugins/my-skills/skills/`. Edit a `SKILL.md`, bump `version` in
-`plugins/my-skills/.claude-plugin/plugin.json`, commit and push; then `/plugin update my-skills` where you use it.
+One folder per skill under `plugins/my-skills/skills/`: `backlog-keeper`, `implementation-plan`, `new-project`,
+`plugin-release`, `vibe-audit`. To release a change, ask for `plugin-release`: it picks the version bump, keeps
+`plugin.json`, `marketplace.json` and this README in step, runs the checks, commits, and pushes when you say so. Then
+`/plugin update my-skills` where you use it.
+
+- Check by hand: `python3 plugins/my-skills/skills/plugin-release/scripts/check_release.py [--base REF]` (changes
+  nothing, exits 1 on a problem).
+- Tests: `python3 -m unittest discover -s plugins/my-skills/tests`.
+
+### Order with superpowers
+
+Superpowers' `using-superpowers` asks for a skill before any answer, so the rule "a feature request goes to
+`backlog-keeper` first, `brainstorming` runs inside one task" only holds if it is loaded early. Put this in your
+`CLAUDE.md` (project or `~/.claude/CLAUDE.md`):
+
+```markdown
+For a new feature or "what's next?", run backlog-keeper first. It chooses the task; superpowers brainstorming,
+writing-plans and TDD then run inside that one task. After a long audit, implementation-plan feeds the backlog.
+```
 
 ## superpowers
 

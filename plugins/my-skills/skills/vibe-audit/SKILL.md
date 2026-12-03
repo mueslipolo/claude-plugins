@@ -14,8 +14,6 @@ allowed-tools:
   - Glob
   - Bash
   - WebSearch
-  - mcp__context7__resolve-library-id
-  - mcp__context7__get-library-docs
 ---
 
 # Vibe-Code Audit
@@ -112,10 +110,12 @@ Agent 2 — Safety & Correctness (sonnet):
  Rule 10 (Warnings = errors): Check for linter/type-checker config,
    CI integration, whether warnings are enforced as failures.
 
- Also run security-audit checks:
- - Secrets, auth, input validation, OWASP Top 10
- - Dependency vulnerabilities, missing security headers
- (Follow security-audit skill)"
+ Also check security basics (this is a scan, not a pentest):
+ - Hardcoded secrets, inconsistent auth between routes, missing
+   input validation, injection (SQL, shell, template), OWASP Top 10
+ - Dependency vulnerabilities (use the ecosystem's audit command if
+   installed, e.g. npm audit, pip-audit), missing security headers
+ For a deeper pass on a branch's changes, the user can run /security-review."
 
 Agent 3 — Coherence & Process (sonnet):
 "Audit this codebase against these rules:

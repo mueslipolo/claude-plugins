@@ -241,7 +241,7 @@ CLAUDE.md, README.md, LICENSE    # Phase 6
 Research is NOT optional. Briefly explain why: "Spending 5 minutes checking existing solutions can save days of building something that already exists." Run Phase 2 in quick mode (top 3 results only) but still run it.
 
 ### Idea is too vague
-Stay in Phase 1. Ask up to 3 clarifying questions (one at a time). If still vague after 3 questions, classify as Exploratory and run the `expert-panel` skill on the open question before Phase 2.
+Stay in Phase 1. Ask up to 3 clarifying questions (one at a time). If still vague after 3 questions, classify as Exploratory and run one extra Phase 3 (Challenge) pass on the open question before Phase 2.
 
 ### User wants to pivot mid-way
 Pause. Update the classification, re-run the affected phases (usually 3 and 5), and amend the

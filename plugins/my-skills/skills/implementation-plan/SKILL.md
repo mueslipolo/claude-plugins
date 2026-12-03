@@ -110,7 +110,7 @@ Each step must include:
 **Data**:
 - [ ] [Seed data / fixtures to update, if any]
 
-**Verify**: [Command to run after this step]
+**Verify (test locally)**: [Exact command or click path, and the expected result]
 **Coherence check**: [What to verify still works]
 ```
 
@@ -146,17 +146,20 @@ Output the full plan as:
 | .env.example | 1, 3 |
 ```
 
-## Execution Mode
+## After approval: backlog, then build
 
-When the user says "let's start" or "do step 1":
+Once the user approves the plan, do not execute it from this skill.
 
-1. Implement ONLY that step
-2. Run the verify command
-3. Show what changed (files modified/created)
-4. Run tests
-5. Ask: "Step N complete. Ready for step N+1?"
-
-**Never skip ahead. Never combine steps without asking.**
+1. **Record it in the backlog.** If the project has a backlog (see `backlog-keeper`), hand the
+   plan to `backlog-keeper`: the whole plan becomes one milestone (an outcome, with a demo line)
+   and each step becomes a task. The step's **Verify** command is the task's "Test locally"
+   recipe, and its Tests / Docs / Data checkboxes feed "Done when". Do not keep a second,
+   parallel list of steps in the plan file.
+2. **Build one step at a time** with the superpowers flow (`writing-plans` for the step,
+   `test-driven-development`, `executing-plans` or `subagent-driven-development`,
+   `finishing-a-development-branch`). If superpowers is not installed, implement one step, run
+   its Verify command and the Coherence Rules below, then ask before the next.
+3. Never skip ahead and never combine steps without asking.
 
 ## Coherence Rules
 
