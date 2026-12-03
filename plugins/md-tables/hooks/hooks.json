@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/align_md_tables.py\" --hook",
+            "timeout": 30,
+            "statusMessage": "Aligning Markdown tables"
+          }
+        ]
+      }
+    ]
+  }
+}

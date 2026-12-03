@@ -1,0 +1,14 @@
+{
+  "name": "mueslipolo-plugins",
+  "owner": {
+    "name": "mueslipolo"
+  },
+  "description": "Small Claude Code plugins by mueslipolo.",
+  "plugins": [
+    {
+      "name": "md-tables",
+      "source": "./plugins/md-tables",
+      "description": "Align Markdown tables after every edit, so they read in the source as they do rendered."
+    }
+  ]
+}

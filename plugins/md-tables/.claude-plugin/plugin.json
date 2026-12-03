@@ -1,0 +1,8 @@
+{
+  "name": "md-tables",
+  "version": "0.1.0",
+  "description": "Align Markdown tables after every edit, so they read in the source as they do rendered.",
+  "author": {
+    "name": "mueslipolo"
+  }
+}
